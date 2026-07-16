@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= c.profile.nomeCurto %> | <%= c.profile.titulo %></title>
+  <meta name="description" content="Currículo online de <%= c.profile.nomeCurto %>, <%= c.profile.titulo %> com experiência em sustentação, integrações, SQL, Python, SAS e suporte a processos críticos." />
+  <meta name="theme-color" content="#0b1020" />
+  <meta property="og:title" content="<%= c.profile.nomeCurto %> | <%= c.profile.titulo %>" />
+  <meta property="og:description" content="Sustentação, dados e integrações para ambientes críticos." />
+  <meta property="og:type" content="website" />
+  <script>try{var t=localStorage.getItem('cv-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="blur-orb orb-1"></div>
+  <div class="blur-orb orb-2"></div>
+  <div class="blur-orb orb-3"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#home" aria-label="Página inicial de <%= c.profile.nomeCurto %>">
+        <span class="brand-mark"></span>
+        <span>
+          <small>Currículo Online</small>
+          <%= c.profile.nomeCurto %>
+        </span>
+      </a>
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#stack">Competências</a>
+        <a href="#formacao">Formação</a>
+        <a class="btn btn-secondary" href="#contato">Contato</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-main glass reveal">
+          <div class="eyebrow"><span class="dot"></span> <%= c.profile.titulo %> · <%= c.profile.disponivel %></div>
+          <h1>Sustentação, <span class="gradient-text">dados</span> e integrações para ambientes <span class="gradient-text">críticos</span>.</h1>
+          <p class="lead"><%= c.profile.heroResumo %></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:<%= c.contato.email %>?subject=Oportunidade%20para%20<%= encodeURIComponent(c.profile.nomeCurto) %>">Entrar em contato</a>
+            <a class="btn btn-secondary" href="<%= c.contato.linkedin %>" target="_blank" rel="noopener noreferrer">Ver LinkedIn</a>
+          </div>
+          <div class="chips">
+            <% c.profile.chips.forEach(function(ch){ %>
+              <span class="chip"><strong><%= ch.rotulo %>:</strong> <%= ch.valor %></span>
+            <% }) %>
+          </div>
+        </div>
+        <aside class="panel glass reveal">
+          <div class="terminal">
+            <div class="terminal-top"><span></span><span></span><span></span></div>
+            <div class="terminal-body">
+              <div><span class="cmd">$ profile.run</span></div>
+              <div><span class="muted">name:</span> <%= c.profile.nomeCurto %></div>
+              <div><span class="muted">role:</span> <%= c.profile.titulo %></div>
+              <div><span class="muted">focus:</span> <span class="ok">Sustentação</span>, <span class="purple">Dados</span>, <span class="ok">Integrações</span></div>
+              <div><span class="muted">stack:</span> Python / SQL / SAS / APIs / AWS</div>
+              <div><span class="muted">sectors:</span> Telecom / Seguros / Financeiro / Educação</div>
+              <div><span class="cmd">$ next.step</span></div>
+              <div class="ok">Evolução contínua em Java, Spring Boot e microsserviços.</div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <% c.stats.forEach(function(s){ %>
+              <div class="stat-card">
+                <span class="stat-kicker"><%= s.kicker %></span>
+                <div class="stat-value"><%= s.valor %></div>
+                <div class="stat-copy"><%= s.copy %></div>
+              </div>
+            <% }) %>
+          </div>
+        </aside>
+      </div>
+      <div class="container ticker-wrap reveal" aria-hidden="true">
+        <div class="ticker">
+          <% for (var r = 0; r < 2; r++) { %>
+            <% c.ticker.forEach(function(t){ %><div class="ticker-item"><%= t %></div><% }) %>
+          <% } %>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-label">Sobre mim</span>
+            <h2><%= c.sobre.titulo %></h2>
+            <p class="section-copy"><%= c.sobre.copy %></p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <% c.sobre.cards.forEach(function(card){ %>
+            <article class="card reveal">
+              <h3><%= card.titulo %></h3>
+              <p><%= card.texto %></p>
+              <div class="kpi"><% card.tags.forEach(function(tg){ %><span><%= tg %></span><% }) %></div>
+            </article>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS (cards clicaveis -> modal) -->
+    <section id="projetos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-label">Projetos</span>
+            <h2>Cada projeto tem uma história. Clique para ver os detalhes.</h2>
+            <p class="section-copy">Projetos em ambientes corporativos com operação crítica e alto volume de dados. Toque em um card para abrir o contexto, o que fiz, as tecnologias e o resultado.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <% c.projetos.forEach(function(p){ %>
+            <button class="card project-card reveal" data-open="modal-<%= p.id %>" aria-haspopup="dialog">
+              <div class="project-top">
+                <span class="project-empresa"><%= p.empresa %></span>
+                <span class="project-setor"><%= p.setor %></span>
+              </div>
+              <h3><%= p.titulo %></h3>
+              <p><%= p.resumo %></p>
+              <div class="kpi"><% p.tecnologias.slice(0,3).forEach(function(t){ %><span><%= t %></span><% }) %></div>
+              <span class="project-cta">Ver detalhes →</span>
+            </button>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section id="experiencia">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-label">Experiência e trajetória</span>
+            <h2>O que fiz em cada etapa da minha trajetória profissional.</h2>
+          </div>
+        </div>
+        <div class="experience-list">
+          <% c.experiencia.forEach(function(xp){ %>
+            <article class="xp-card reveal">
+              <div class="xp-head">
+                <div>
+                  <div class="role"><%= xp.cargo %></div>
+                  <div class="muted"><%= xp.empresa %></div>
+                </div>
+                <div class="period"><%= xp.periodo %></div>
+              </div>
+              <p class="xp-summary"><%= xp.resumo %></p>
+              <ul class="bullets"><% xp.bullets.forEach(function(b){ %><li><%= b %></li><% }) %></ul>
+              <% if (xp.projetosIds && xp.projetosIds.length) { %>
+                <div class="xp-projects">
+                  <span class="xp-projects-label">Projetos:</span>
+                  <% xp.projetosIds.forEach(function(pid){ var pj = c.projetos.find(function(x){return x.id===pid;}); if (pj) { %>
+                    <button class="pill-link" data-open="modal-<%= pj.id %>"><%= pj.empresa %></button>
+                  <% } }) %>
+                </div>
+              <% } %>
+            </article>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETENCIAS -->
+    <section id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-label">Competências técnicas</span>
+            <h2>Principais conhecimentos técnicos e ferramentas.</h2>
+          </div>
+        </div>
+        <div class="stack-grid reveal">
+          <% c.skills.forEach(function(g){ %>
+            <div class="stack-card">
+              <strong><%= g.grupo %></strong>
+              <% g.itens.forEach(function(it){ %><span><%= it %></span><% }) %>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMACAO -->
+    <section id="formacao">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-label">Formação acadêmica</span>
+            <h2>Base acadêmica e especializações.</h2>
+          </div>
+        </div>
+        <div class="timeline">
+          <% c.formacao.forEach(function(f){ %>
+            <article class="timeline-item reveal">
+              <span class="timeline-dot"></span>
+              <h3><%= f.titulo %></h3>
+              <div class="meta"><%= f.meta %></div>
+              <p><%= f.desc %></p>
+            </article>
+          <% }) %>
+        </div>
+        <div class="grid-2" style="margin-top:18px;">
+          <article class="card reveal"><h3>Cursos e certificações relevantes</h3><p><%= c.cursos %></p></article>
+          <article class="card reveal"><h3>Idiomas e habilidades comportamentais</h3><p><%= c.idiomas %></p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-label">Contato</span>
+            <h2>Pronto para conversar sobre novas oportunidades.</h2>
+          </div>
+        </div>
+        <div class="contact-card">
+          <article class="card reveal">
+            <h3>Resumo do perfil</h3>
+            <p><%= c.profile.titulo %> com experiência em suporte a operações críticas, análise de incidentes, integrações, SQL, Python, SAS e melhoria de performance.</p>
+            <div class="hero-actions" style="margin-top:22px;margin-bottom:0;">
+              <a class="btn btn-primary" href="mailto:<%= c.contato.email %>?subject=Oportunidade%20para%20<%= encodeURIComponent(c.profile.nomeCurto) %>">Enviar e-mail</a>
+              <a class="btn btn-secondary" href="tel:<%= c.contato.telefoneLink %>">Ligar agora</a>
+            </div>
+          </article>
+          <div class="contact-links reveal">
+            <a class="contact-link" href="mailto:<%= c.contato.email %>"><span>E-mail</span><span><%= c.contato.email %></span></a>
+            <a class="contact-link" href="tel:<%= c.contato.telefoneLink %>"><span>Telefone</span><span><%= c.contato.telefone %></span></a>
+            <a class="contact-link" href="<%= c.contato.linkedin %>" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span><%= c.contato.linkedinLabel %></span></a>
+            <div class="contact-link"><span>Localização</span><span><%= c.contato.local %></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><%= c.profile.nome %> · Currículo online para apresentação profissional.</div>
+  </footer>
+
+  <!-- MODAIS DE PROJETO (um por projeto) -->
+  <% c.projetos.forEach(function(p){ %>
+    <div class="modal-backdrop" id="modal-<%= p.id %>" role="dialog" aria-modal="true" aria-labelledby="t-<%= p.id %>" hidden>
+      <div class="modal">
+        <button class="modal-close" data-close aria-label="Fechar">×</button>
+        <div class="modal-tag"><%= p.empresa %> · <%= p.setor %></div>
+        <h3 id="t-<%= p.id %>"><%= p.titulo %></h3>
+        <p class="modal-lead"><%= p.resumo %></p>
+        <div class="modal-block">
+          <h4>Contexto e desafio</h4>
+          <p><%= p.desafio %></p>
+        </div>
+        <div class="modal-block">
+          <h4>O que fiz</h4>
+          <ul class="bullets"><% p.atuacao.forEach(function(a){ %><li><%= a %></li><% }) %></ul>
+        </div>
+        <div class="modal-block">
+          <h4>Tecnologias</h4>
+          <div class="kpi"><% p.tecnologias.forEach(function(t){ %><span><%= t %></span><% }) %></div>
+        </div>
+        <div class="modal-block modal-result">
+          <h4>Resultado</h4>
+          <p><%= p.resultado %></p>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+
+  <script src="/app.js"></script>
+</body>
+</html>
